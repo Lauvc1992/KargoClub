@@ -1,0 +1,55 @@
+"use client";
+
+import { useState } from "react";
+import { ImageIcon } from "lucide-react";
+import { SmartImage } from "./SmartImage";
+
+const PHOTOS = [
+  { src: "/images/product-kit.jpg", alt: "KargoClub Binnen-LED Kit en organizer: alles wat in de doos zit", label: "De complete kit" },
+  { src: "/images/test-led-1.jpg", alt: "KargoClub LED in een bakfiets bij avond", label: "Warm Wit 2700K" },
+  { src: "/images/test-led-2.jpg", alt: "KargoClub LED met RGB-kleuren", label: "Rustige RGB-kleuren" },
+  { src: "/images/cube-cargo-install.jpg", alt: "Montage in een Cube Cargo", label: "Montage in Cube Cargo" },
+];
+
+function Placeholder({ label, small }: { label: string; small?: boolean }) {
+  return (
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-line/60 to-sand p-3 text-center text-moss/50">
+      <ImageIcon className={small ? "size-5" : "size-10"} />
+      {!small && <span className="text-sm font-medium">{label} — foto volgt</span>}
+    </div>
+  );
+}
+
+export function Gallery() {
+  const [active, setActive] = useState(0);
+  const current = PHOTOS[active];
+  return (
+    <div>
+      <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-card">
+        <SmartImage
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          className="h-full w-full object-cover"
+          fallback={<Placeholder label={current.label} />}
+        />
+      </div>
+      <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+        {PHOTOS.map((p, i) => (
+          <button
+            key={p.src}
+            type="button"
+            onClick={() => setActive(i)}
+            aria-label={p.label}
+            aria-current={i === active}
+            className={`aspect-square overflow-hidden rounded-xl border-2 bg-card transition ${
+              i === active ? "border-ochre" : "border-line hover:border-sage"
+            }`}
+          >
+            <SmartImage src={p.src} alt="" className="h-full w-full object-cover" fallback={<Placeholder label={p.label} small />} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
