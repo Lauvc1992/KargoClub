@@ -25,12 +25,12 @@ export function BundleSelector() {
   const selected = BUNDLES[bundle];
 
   return (
-    <section id="bestellen" className="scroll-mt-28 bg-card/60 py-14 sm:py-20">
+    <section id="bestellen" className="scroll-mt-28 bg-[#F3E2DD] py-14 sm:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-14">
         <Gallery />
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-sage">Stel je pakket samen</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-blush">Stel je pakket samen</p>
           <h2 className="mt-2 text-3xl font-extrabold leading-tight text-moss sm:text-4xl">Kies jouw KargoClub-set</h2>
 
           <div className="mt-6">

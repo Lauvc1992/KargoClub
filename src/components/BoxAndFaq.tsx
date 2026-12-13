@@ -47,8 +47,8 @@ export function BoxAndFaq() {
                   <span className="text-sand/90">{item}</span>
                 </li>
               ))}
-              <li className="flex gap-3 rounded-2xl bg-sand/10 p-3">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-blush" />
+              <li className="flex gap-3 rounded-2xl bg-blush/30 p-3">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-sand" />
                 <span className="font-semibold text-sand">{COMBI_EXTRA}</span>
               </li>
             </ul>
@@ -65,10 +65,10 @@ export function BoxAndFaq() {
           <h2 className="text-3xl font-extrabold text-moss sm:text-4xl">Veelgestelde vragen</h2>
           <div className="mt-6 space-y-3">
             {FAQ.map(({ q, a }) => (
-              <details key={q} className="group rounded-2xl border border-line bg-card px-5 open:shadow-sm">
+              <details key={q} className="group rounded-2xl border border-line bg-card px-5 open:border-blush/60 open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-moss [&::-webkit-details-marker]:hidden">
                   {q}
-                  <ChevronDown className="size-5 shrink-0 text-sage transition group-open:rotate-180" />
+                  <ChevronDown className="size-5 shrink-0 text-blush transition group-open:rotate-180" />
                 </summary>
                 <p className="pb-5 leading-relaxed text-moss/75">{a}</p>
               </details>

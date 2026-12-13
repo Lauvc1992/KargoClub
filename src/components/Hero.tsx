@@ -21,9 +21,9 @@ function ComparisonFallback() {
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-6 sm:px-6 md:grid-cols-[1fr_1.15fr] md:items-center md:gap-12 md:pt-14">
+    <section className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-6 sm:px-6 md:grid-cols-[1fr_1.15fr] md:items-center md:gap-12 md:pt-14">
       <div>
-        <span className="inline-flex items-center rounded-full bg-blush/20 px-3.5 py-1.5 text-xs font-semibold text-moss sm:text-sm">
+        <span className="inline-flex items-center rounded-full bg-blush/25 px-3.5 py-1.5 text-xs font-semibold text-moss sm:text-sm">
           Nieuw • Voor veiligheid &amp; sfeer in elke bak
         </span>
         <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.08] text-moss sm:text-5xl lg:text-[3.4rem]">
@@ -50,7 +50,9 @@ export function Hero() {
         </ul>
       </div>
 
-      <figure className="overflow-hidden rounded-3xl border border-line bg-card shadow-xl shadow-moss/10">
+      <div className="relative">
+        <div aria-hidden="true" className="absolute -inset-4 -z-0 rounded-[2.5rem] bg-blush/60 blur-2xl sm:-inset-6" />
+      <figure className="relative overflow-hidden rounded-3xl border border-line bg-card shadow-xl shadow-moss/10">
         <div className="relative">
           <SmartImage
             src="/images/hero-comparison.jpg"
@@ -67,6 +69,7 @@ export function Hero() {
           </span>
         </figcaption>
       </figure>
+      </div>
     </section>
   );
 }

@@ -80,7 +80,7 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
 
         {status !== "done" ? (
           <>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-ochre/15 px-3 py-1 text-xs font-semibold text-moss">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-blush/25 px-3 py-1 text-xs font-semibold text-moss">
               <Gift className="size-3.5 text-caramel" /> Vroegboekers-voordeel
             </div>
             <h2 id="checkout-title" className="text-2xl font-extrabold text-moss sm:text-3xl">
@@ -133,7 +133,7 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
           </>
         ) : (
           <div className="py-2 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-sage text-white">
+            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-blush text-white">
               <Check className="size-7" strokeWidth={3} />
             </div>
             <h2 id="checkout-title" className="text-2xl font-extrabold text-moss sm:text-3xl">

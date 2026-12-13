@@ -23,13 +23,14 @@ const BENEFITS = [
 
 export function Benefits() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-      <h2 className="mx-auto max-w-2xl text-center text-3xl font-extrabold leading-tight text-moss sm:text-4xl">
+    <section className="bg-blush py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 className="mx-auto max-w-2xl text-center text-3xl font-extrabold leading-tight text-sand sm:text-4xl">
         Waarom bakfietsouders kiezen voor KargoClub
       </h2>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {BENEFITS.map(({ icon: Icon, color, title, text }, i) => (
-          <article key={title} className="rounded-3xl border border-line bg-card p-6 sm:p-7">
+          <article key={title} className="rounded-3xl bg-card p-6 shadow-lg shadow-moss/10 sm:p-7">
             <div className={`flex size-12 items-center justify-center rounded-2xl ${color}`}>
               <Icon className="size-6" />
             </div>
@@ -39,6 +40,7 @@ export function Benefits() {
             <p className="mt-3 leading-relaxed text-moss/75">{text}</p>
           </article>
         ))}
+      </div>
       </div>
     </section>
   );
