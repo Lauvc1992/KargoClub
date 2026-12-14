@@ -6,7 +6,7 @@ const TRUST = ["Past op hout, EPP-schuim & kunststof", "Klik-accu oplaadbaar via
 
 function ComparisonFallback() {
   return (
-    <div className="grid aspect-[16/9] w-full grid-cols-2">
+    <div className="grid aspect-[4/3] w-full grid-cols-2">
       <div className="relative flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#14161a] to-[#22262b] p-4">
         <Moon className="size-8 text-white/30" />
         <div className="h-16 w-24 rounded-t-[40px] border-2 border-white/10 bg-white/5 sm:h-24 sm:w-36" />
@@ -56,14 +56,14 @@ export function Hero() {
         <div className="relative">
           <SmartImage
             src="/images/hero-comparison.jpg"
-            alt="Bakfiets met regenhuif in het donker: links zonder KargoClub LED, rechts met warm 2700K KargoClub-licht"
-            className="aspect-[16/9] w-full object-cover"
+            alt="Bakfiets met regenhuif in het donker: links zonder binnenverlichting, rechts met warm 2700K KargoClub-licht"
+            className="aspect-[4/3] w-full object-cover"
             fallback={<ComparisonFallback />}
             priority
           />
         </div>
         <figcaption className="grid grid-cols-2 text-center text-xs font-semibold sm:text-sm">
-          <span className="border-r border-line px-3 py-3 text-moss/60">Zonder KargoClub LED</span>
+          <span className="border-r border-line px-3 py-3 text-moss/60">Zonder binnenverlichting</span>
           <span className="flex items-center justify-center gap-1.5 px-3 py-3 text-caramel">
             <Sparkles className="size-4 shrink-0" /> Met KargoClub LED<span className="hidden sm:inline"> · 2700K</span>
           </span>

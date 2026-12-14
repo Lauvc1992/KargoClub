@@ -5,10 +5,10 @@ import { ImageIcon } from "lucide-react";
 import { SmartImage } from "./SmartImage";
 
 const PHOTOS = [
-  { src: "/images/product-kit.jpg", alt: "KargoClub Binnen-LED Kit en organizer: alles wat in de doos zit", label: "De complete kit" },
-  { src: "/images/test-led-1.jpg", alt: "KargoClub LED in een bakfiets bij avond", label: "Warm Wit 2700K" },
-  { src: "/images/test-led-2.jpg", alt: "KargoClub LED met RGB-kleuren", label: "Rustige RGB-kleuren" },
-  { src: "/images/cube-cargo-install.jpg", alt: "Montage in een Cube Cargo", label: "Montage in Cube Cargo" },
+  { src: "/images/product-kit.jpg", alt: "KargoClub Binnen-LED Kit: neon flex strip, klik-accu, Velcro-pad, USB-C kabel en montageclips", label: "De complete kit" },
+  { src: "/images/test-led-1.jpg", alt: "De KargoClub neon flex strip brandt in Warm Wit 2700K", label: "Warm Wit 2700K" },
+  { src: "/images/test-led-2.jpg", alt: "Papa fietst bij schemer langs het kanaal, de kinderen zitten in het warme KargoClub-licht", label: "Onderweg bij schemer" },
+  { src: "/images/cube-cargo-install.jpg", alt: "De strip wordt met clips op de rand van een EPP-schuimen bak geklikt", label: "Montage op EPP-schuim" },
 ];
 
 function Placeholder({ label, small }: { label: string; small?: boolean }) {

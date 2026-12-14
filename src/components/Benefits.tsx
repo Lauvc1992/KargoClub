@@ -1,4 +1,5 @@
 import { BatteryCharging, Palette, ShieldCheck } from "lucide-react";
+import { SmartImage } from "./SmartImage";
 
 const BENEFITS = [
   {
@@ -28,18 +29,30 @@ export function Benefits() {
       <h2 className="mx-auto max-w-2xl text-center text-3xl font-extrabold leading-tight text-sand sm:text-4xl">
         Waarom bakfietsouders kiezen voor KargoClub
       </h2>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <div className="mt-10 grid gap-5 md:grid-cols-[0.9fr_1.1fr] md:items-stretch">
+        <figure className="overflow-hidden rounded-3xl shadow-lg shadow-moss/20">
+          <SmartImage
+            src="/images/test-led-2.jpg"
+            alt="Papa fietst bij schemer langs het kanaal, de kinderen zitten in het warme KargoClub-licht"
+            className="aspect-[4/5] h-full w-full object-cover md:aspect-auto"
+            fallback={<div className="aspect-[4/5] h-full w-full bg-moss" />}
+          />
+        </figure>
+        <div className="grid gap-4">
         {BENEFITS.map(({ icon: Icon, color, title, text }, i) => (
-          <article key={title} className="rounded-3xl bg-card p-6 shadow-lg shadow-moss/10 sm:p-7">
-            <div className={`flex size-12 items-center justify-center rounded-2xl ${color}`}>
+          <article key={title} className="flex gap-4 rounded-3xl bg-card p-5 shadow-lg shadow-moss/10 sm:p-6">
+            <div className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${color}`}>
               <Icon className="size-6" />
             </div>
-            <h3 className="mt-5 text-xl font-bold leading-snug text-moss">
-              <span className="text-ochre">{i + 1}.</span> {title}
-            </h3>
-            <p className="mt-3 leading-relaxed text-moss/75">{text}</p>
+            <div>
+              <h3 className="text-lg font-bold leading-snug text-moss sm:text-xl">
+                <span className="text-ochre">{i + 1}.</span> {title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-moss/75">{text}</p>
+            </div>
           </article>
         ))}
+        </div>
       </div>
       </div>
     </section>
