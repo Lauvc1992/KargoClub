@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Wordmark } from "./Logo";
 
 export function Footer() {
@@ -11,7 +12,7 @@ export function Footer() {
         <div className="space-y-2 text-sm text-sand/75 md:max-w-sm md:text-right">
           <p>
             Vragen? Mail ons op{" "}
-            <a href="mailto:hallo@kargoclub.be" className="font-semibold text-ochre underline-offset-4 hover:underline">
+            <a href="mailto:hallo@kargoclub.be" className="inline-block py-2 font-semibold text-sand underline-offset-4 hover:underline">
               hallo@kargoclub.be
             </a>
           </p>
@@ -20,7 +21,12 @@ export function Footer() {
             niets. Je e-mailadres gebruiken we alleen om je te laten weten wanneer je kunt bestellen, en je kunt je
             altijd uitschrijven.
           </p>
-          <p className="text-sand/50">© {new Date().getFullYear()} kargo club. Alle merknamen zijn eigendom van hun respectieve eigenaars.</p>
+          <p>
+            <Link href="/privacy" className="inline-block py-2 font-semibold text-sand underline underline-offset-4">
+              Privacyverklaring
+            </Link>
+          </p>
+          <p className="text-sand/70">© {new Date().getFullYear()} kargo club. Alle merknamen zijn eigendom van hun respectieve eigenaars.</p>
         </div>
       </div>
     </footer>

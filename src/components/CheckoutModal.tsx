@@ -2,29 +2,49 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Gift, Loader2, Mail, X } from "lucide-react";
-import { BUNDLES, DISCOUNT_CODE } from "@/lib/catalog";
+import { DISCOUNT_CODE, PRODUCT } from "@/lib/catalog";
 import { BrandSelect } from "./BrandSelect";
+import Link from "next/link";
 import { track } from "@/lib/track";
 import { useOrder } from "./OrderContext";
 
 export function CheckoutModal({ onClose }: { onClose: () => void }) {
-  const { bundle, bikeBrand, setBikeBrand } = useOrder();
+  const { bikeBrand, setBikeBrand } = useOrder();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const selected = BUNDLES[bundle];
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      // Keep keyboard focus inside the dialog.
+      const items = dialogRef.current.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], input, select");
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || at === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    inputRef.current?.focus({ preventScroll: true });
+    // On touch devices focusing the input opens the keyboard and hides the offer, so focus the dialog instead.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    (touch ? dialogRef.current : inputRef.current)?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      opener?.focus({ preventScroll: true });
     };
   }, [onClose]);
 
@@ -38,7 +58,6 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
     setStatus("sending");
     await track("waitlist_signup", {
       email: email.trim(),
-      bundle,
       bikeBrand: bikeBrand || undefined,
       source: "checkout_modal",
     });
@@ -63,17 +82,19 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
       role="presentation"
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="checkout-title"
         onClick={(e) => e.stopPropagation()}
-        className="animate-pop-in relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-sand p-6 shadow-2xl sm:rounded-3xl sm:p-8"
+        className="animate-pop-in relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-sand p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl outline-none sm:rounded-3xl sm:p-8"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Sluiten"
-          className="absolute right-4 top-4 rounded-full p-2 text-moss/60 transition hover:bg-line hover:text-moss"
+          className="absolute right-3 top-3 rounded-full p-3 text-moss/80 transition hover:bg-line hover:text-moss"
         >
           <X className="size-5" />
         </button>
@@ -96,8 +117,8 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
             </p>
 
             <div className="mt-5 flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3 text-sm">
-              <span className="font-medium text-moss">{selected.name}</span>
-              <span className="whitespace-nowrap font-bold text-moss">{selected.price}</span>
+              <span className="font-medium text-moss">{PRODUCT.name}</span>
+              <span className="whitespace-nowrap font-bold text-moss">{PRODUCT.price}</span>
             </div>
 
             <form onSubmit={submit} className="mt-4 space-y-3" noValidate>
@@ -114,21 +135,27 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
                     placeholder="jouw@email.be"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-2xl border border-line bg-card py-3.5 pl-12 pr-4 text-base text-moss outline-none transition placeholder:text-moss/40 focus:border-ochre focus:ring-4 focus:ring-ochre/20"
+                    className="w-full rounded-2xl border border-line bg-card py-3.5 pl-12 pr-4 text-base text-moss outline-none transition placeholder:text-moss/70 focus:border-ochre focus:ring-4 focus:ring-ochre/20"
                   />
                 </div>
               </label>
               <BrandSelect value={bikeBrand} onChange={setBikeBrand} placeholder="Mijn bakfiets (optioneel)" label="Merk van je bakfiets (optioneel)" />
-              {error && <p className="text-sm font-medium text-caramel">{error}</p>}
+              {error && <p className="text-sm font-semibold text-[#9A3B1E]" role="alert">{error}</p>}
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ochre px-6 py-4 text-base font-bold text-moss shadow-lg shadow-ochre/30 transition hover:bg-ochre-hover hover:text-white disabled:opacity-70"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ochre px-6 py-4 text-base font-bold text-ink shadow-lg shadow-ochre/30 transition hover:bg-ochre-hover disabled:opacity-70"
               >
                 {status === "sending" && <Loader2 className="size-5 animate-spin" />}
                 Claim mijn 20% vroegboekkorting
               </button>
-              <p className="text-center text-xs text-moss/60">Geen spam. Uitschrijven kan altijd met één klik.</p>
+              <p className="text-center text-xs text-moss/85">
+                We mailen je alleen over de eerste levering en je korting. Uitschrijven kan altijd. Lees onze{" "}
+                <Link href="/privacy" target="_blank" className="font-semibold underline underline-offset-2">
+                  privacyverklaring
+                </Link>
+                .
+              </p>
             </form>
           </>
         ) : (
@@ -149,9 +176,9 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
               className="mx-auto mt-5 flex items-center gap-3 rounded-2xl border-2 border-dashed border-ochre bg-card px-6 py-4 font-display text-2xl font-extrabold tracking-wider text-moss transition hover:bg-ochre/10"
             >
               {DISCOUNT_CODE}
-              {copied ? <Check className="size-5 text-sage" /> : <Copy className="size-5 text-moss/50" />}
+              {copied ? <Check className="size-5 text-sage" /> : <Copy className="size-5 text-moss/80" />}
             </button>
-            <p className="mt-2 text-xs text-moss/60">{copied ? "Gekopieerd!" : "Tik om te kopiëren"}</p>
+            <p className="mt-2 text-xs text-moss/80">{copied ? "Gekopieerd!" : "Tik om te kopiëren"}</p>
             <p className="mt-5 text-sm text-moss/70">Fijne ritjes, en tot snel in de KargoClub! 🚲</p>
             <button
               type="button"

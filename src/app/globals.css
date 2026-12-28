@@ -2,6 +2,8 @@
 
 @theme {
   --color-moss: #3b4335;
+  --color-ink: #2b3126; /* button text on ochre: readable in bright light */
+  --color-caramel-dark: #8f531f;
   --color-moss-light: #4a5343;
   --color-sand: #f5efe6;
   --color-card: #fdfbf7;

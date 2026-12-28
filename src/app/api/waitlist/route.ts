@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { BIKE_BRANDS, BUNDLES, EVENT_TYPES, type BundleId, type EventType } from "@/lib/catalog";
+import { BIKE_BRANDS, EVENT_TYPES, PRODUCT, type EventType } from "@/lib/catalog";
 import { saveEvent, type LeadEvent } from "@/lib/store";
 
 export const runtime = "nodejs";
@@ -31,7 +31,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Vul een geldig e-mailadres in." }, { status: 400 });
   }
 
-  const bundle = typeof body.bundle === "string" && body.bundle in BUNDLES ? (body.bundle as BundleId) : null;
   const brandRaw = clean(body.bikeBrand, 60);
   const bikeBrand = brandRaw && (BIKE_BRANDS as readonly string[]).includes(brandRaw) ? brandRaw : brandRaw ? "Andere bakfiets" : null;
 
@@ -40,7 +39,7 @@ export async function POST(request: Request) {
     event,
     created_at: new Date().toISOString(),
     email: event === "waitlist_signup" ? email : null,
-    bundle,
+    bundle: event === "page_view" ? null : PRODUCT.id,
     bike_brand: bikeBrand,
     source: clean(body.source, 60),
     visitor_id: clean(body.visitorId, 64),

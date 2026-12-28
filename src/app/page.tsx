@@ -1,6 +1,6 @@
 import { Benefits } from "@/components/Benefits";
 import { BoxAndFaq } from "@/components/BoxAndFaq";
-import { BundleSelector } from "@/components/BundleSelector";
+import { ProductOffer } from "@/components/ProductOffer";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -13,7 +13,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <BundleSelector />
+        <ProductOffer />
         <Benefits />
         <BoxAndFaq />
       </main>

@@ -26,16 +26,16 @@ export function Benefits() {
   return (
     <section className="bg-blush py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 className="mx-auto max-w-2xl text-center text-3xl font-extrabold leading-tight text-sand sm:text-4xl">
-        Waarom bakfietsouders kiezen voor KargoClub
+      <h2 className="mx-auto max-w-2xl text-center text-3xl font-extrabold leading-tight text-moss sm:text-4xl">
+        Waarom KargoClub in élke bakfiets thuishoort
       </h2>
       <div className="mt-10 grid gap-5 md:grid-cols-[0.9fr_1.1fr] md:items-stretch">
-        <figure className="overflow-hidden rounded-3xl shadow-lg shadow-moss/20">
+        <figure className="relative aspect-[4/5] overflow-hidden sm:max-md:aspect-[4/3] md:aspect-auto rounded-3xl shadow-lg shadow-moss/20">
           <SmartImage
             src="/images/test-led-2.jpg"
             alt="Papa fietst bij schemer langs het kanaal, de kinderen zitten in het warme KargoClub-licht"
-            className="aspect-[4/5] h-full w-full object-cover md:aspect-auto"
-            fallback={<div className="aspect-[4/5] h-full w-full bg-moss" />}
+            sizes="(min-width: 1152px) 490px, (min-width: 768px) 43vw, 100vw"
+            fallback={<div className="h-full w-full bg-moss" />}
           />
         </figure>
         <div className="grid gap-4">
@@ -46,9 +46,9 @@ export function Benefits() {
             </div>
             <div>
               <h3 className="text-lg font-bold leading-snug text-moss sm:text-xl">
-                <span className="text-ochre">{i + 1}.</span> {title}
+                <span className="text-caramel-dark">{i + 1}.</span> {title}
               </h3>
-              <p className="mt-2 leading-relaxed text-moss/75">{text}</p>
+              <p className="mt-2 leading-relaxed text-moss/85">{text}</p>
             </div>
           </article>
         ))}

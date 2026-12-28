@@ -13,7 +13,7 @@ const PHOTOS = [
 
 function Placeholder({ label, small }: { label: string; small?: boolean }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-line/60 to-sand p-3 text-center text-moss/50">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-line/60 to-sand p-3 text-center text-moss/80">
       <ImageIcon className={small ? "size-5" : "size-10"} />
       {!small && <span className="text-sm font-medium">{label} — foto volgt</span>}
     </div>
@@ -25,12 +25,12 @@ export function Gallery() {
   const current = PHOTOS[active];
   return (
     <div>
-      <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-card">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-card">
         <SmartImage
           key={current.src}
           src={current.src}
           alt={current.alt}
-          className="h-full w-full object-cover"
+          sizes="(min-width: 1152px) 525px, (min-width: 768px) 47vw, 100vw"
           fallback={<Placeholder label={current.label} />}
         />
       </div>
@@ -42,11 +42,11 @@ export function Gallery() {
             onClick={() => setActive(i)}
             aria-label={p.label}
             aria-current={i === active}
-            className={`aspect-square overflow-hidden rounded-xl border-2 bg-card transition ${
+            className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-card transition ${
               i === active ? "border-ochre" : "border-line hover:border-sage"
             }`}
           >
-            <SmartImage src={p.src} alt="" className="h-full w-full object-cover" fallback={<Placeholder label={p.label} small />} />
+            <SmartImage src={p.src} alt="" sizes="(min-width: 768px) 125px, 25vw" fallback={<Placeholder label={p.label} small />} />
           </button>
         ))}
       </div>

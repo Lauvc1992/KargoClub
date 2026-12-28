@@ -1,4 +1,5 @@
 import { Check, Moon, Sparkles } from "lucide-react";
+import { PRODUCT } from "@/lib/catalog";
 import { OrderButton } from "./OrderContext";
 import { SmartImage } from "./SmartImage";
 
@@ -6,7 +7,7 @@ const TRUST = ["Past op hout, EPP-schuim & kunststof", "Klik-accu oplaadbaar via
 
 function ComparisonFallback() {
   return (
-    <div className="grid aspect-[4/3] w-full grid-cols-2">
+    <div className="grid h-full w-full grid-cols-2">
       <div className="relative flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#14161a] to-[#22262b] p-4">
         <Moon className="size-8 text-white/30" />
         <div className="h-16 w-24 rounded-t-[40px] border-2 border-white/10 bg-white/5 sm:h-24 sm:w-36" />
@@ -16,6 +17,19 @@ function ComparisonFallback() {
         <div className="animate-glow h-16 w-24 rounded-t-[40px] border-2 border-ochre/80 bg-gradient-to-b from-ochre/50 to-ochre/10 shadow-[0_0_40px_10px_rgba(212,155,66,0.45)] sm:h-24 sm:w-36" />
       </div>
     </div>
+  );
+}
+
+function TrustList({ className }: { className: string }) {
+  return (
+    <ul className={`flex-col gap-2 text-sm text-moss/80 sm:flex-row sm:flex-wrap sm:gap-x-5 ${className}`}>
+      {TRUST.map((t) => (
+        <li key={t} className="flex items-center gap-1.5">
+          <Check className="size-4 shrink-0 text-sage" strokeWidth={3} />
+          {t}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -35,41 +49,35 @@ export function Hero() {
         </p>
         <OrderButton
           source="hero"
-          bundle="standard"
-          className="mt-7 flex w-full items-center justify-center rounded-2xl bg-ochre px-8 py-4 text-lg font-bold text-moss shadow-lg shadow-ochre/30 transition hover:-translate-y-0.5 hover:bg-ochre-hover hover:text-white sm:w-auto"
+          className="mt-7 flex w-full items-center justify-center rounded-2xl bg-ochre px-8 py-4 text-lg font-bold text-ink shadow-lg shadow-ochre/30 transition hover:-translate-y-0.5 hover:bg-ochre-hover sm:w-auto"
         >
-          Nu bestellen — € 39,95
+          Nu bestellen — {PRODUCT.price}
         </OrderButton>
-        <ul className="mt-5 flex flex-col gap-2 text-sm text-moss/80 sm:flex-row sm:flex-wrap sm:gap-x-5">
-          {TRUST.map((t) => (
-            <li key={t} className="flex items-center gap-1.5">
-              <Check className="size-4 shrink-0 text-sage" strokeWidth={3} />
-              {t}
-            </li>
-          ))}
-        </ul>
+        <TrustList className="mt-5 hidden md:flex" />
       </div>
 
       <div className="relative">
         <div aria-hidden="true" className="absolute -inset-4 -z-0 rounded-[2.5rem] bg-blush/60 blur-2xl sm:-inset-6" />
       <figure className="relative overflow-hidden rounded-3xl border border-line bg-card shadow-xl shadow-moss/10">
-        <div className="relative">
+        <div className="relative aspect-[4/3]">
           <SmartImage
             src="/images/hero-comparison.jpg"
             alt="Bakfiets met regenhuif in het donker: links zonder binnenverlichting, rechts met warm 2700K KargoClub-licht"
-            className="aspect-[4/3] w-full object-cover"
+            sizes="(min-width: 1152px) 590px, (min-width: 768px) 52vw, 100vw"
             fallback={<ComparisonFallback />}
             priority
           />
         </div>
         <figcaption className="grid grid-cols-2 text-center text-xs font-semibold sm:text-sm">
-          <span className="border-r border-line px-3 py-3 text-moss/60">Zonder binnenverlichting</span>
-          <span className="flex items-center justify-center gap-1.5 px-3 py-3 text-caramel">
-            <Sparkles className="size-4 shrink-0" /> Met KargoClub LED<span className="hidden sm:inline"> · 2700K</span>
+          <span className="border-r border-line px-3 py-3 text-moss/80">Zonder binnenverlichting</span>
+          <span className="flex items-center justify-center gap-1.5 px-3 py-3 text-caramel-dark">
+            <Sparkles className="size-4 shrink-0" /> Met KargoClub LED<span className="hidden lg:inline"> · 2700K</span>
           </span>
         </figcaption>
       </figure>
       </div>
+      {/* On phones the before/after photo comes first: it is the strongest argument. */}
+      <TrustList className="flex md:hidden" />
     </section>
   );
 }

@@ -9,9 +9,8 @@ const BOX = [
   "3M VHB-tape voor hout & kunststof",
   "Universele montageclips met klittenband-straps voor EPP-schuim",
   "2 waterdichte siliconen eindkapjes",
+  "Afneembare Bakfiets-Organizer met 3M VHB Velcro-wandplaat",
 ];
-
-const COMBI_EXTRA = "Combi-Deal: + Afneembare Bakfiets-Organizer met 3M VHB Velcro-wandplaat";
 
 const FAQ = [
   {
@@ -47,14 +46,10 @@ export function BoxAndFaq() {
                   <span className="text-sand/90">{item}</span>
                 </li>
               ))}
-              <li className="flex gap-3 rounded-2xl bg-blush/30 p-3">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-sand" />
-                <span className="font-semibold text-sand">{COMBI_EXTRA}</span>
-              </li>
             </ul>
             <OrderButton
               source="box_section"
-              className="mt-7 w-full rounded-2xl bg-ochre px-6 py-4 text-base font-bold text-moss transition hover:bg-ochre-hover hover:text-white"
+              className="mt-7 w-full rounded-2xl bg-ochre px-6 py-4 text-base font-bold text-ink transition hover:bg-ochre-hover"
             >
               Nu bestellen
             </OrderButton>
@@ -70,7 +65,7 @@ export function BoxAndFaq() {
                   {q}
                   <ChevronDown className="size-5 shrink-0 text-blush transition group-open:rotate-180" />
                 </summary>
-                <p className="pb-5 leading-relaxed text-moss/75">{a}</p>
+                <p className="pb-5 leading-relaxed text-moss/85">{a}</p>
               </details>
             ))}
           </div>

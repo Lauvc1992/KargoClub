@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BUNDLES, type BundleId } from "@/lib/catalog";
 import { loadEvents, storageMode } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -32,8 +31,8 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
   const views = events.filter((e) => e.event === "page_view");
   const clicks = events.filter((e) => e.event === "order_intent_click");
   const signups = events.filter((e) => e.event === "waitlist_signup");
-  const uniqueVisitors = new Set(views.map((e) => e.visitor_id).filter(Boolean)).size;
-  const uniqueClickers = new Set(clicks.map((e) => e.visitor_id).filter(Boolean)).size;
+  const visits = new Set(views.map((e) => e.visitor_id).filter(Boolean)).size;
+  const clickingVisits = new Set(clicks.map((e) => e.visitor_id).filter(Boolean)).size;
   const uniqueEmails = new Set(signups.map((e) => e.email)).size;
 
   const countBy = <T extends string>(list: typeof events, pick: (e: (typeof events)[number]) => T | null | undefined) => {
@@ -46,7 +45,6 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
   };
 
   const clicksBySource = countBy(clicks, (e) => e.source);
-  const signupsByBundle = countBy(signups, (e) => (e.bundle ? BUNDLES[e.bundle as BundleId]?.name : null));
   const signupsByBrand = countBy(signups, (e) => e.bike_brand);
   const rows = [...signups].sort((a, b) => b.created_at.localeCompare(a.created_at));
 
@@ -71,21 +69,20 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
       )}
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Paginaweergaven" value={views.length} hint={`${uniqueVisitors} unieke bezoekers`} />
-        <Stat label="“Bestel nu”-kliks" value={clicks.length} hint={`${uniqueClickers} unieke klikkers`} />
+        <Stat label="Paginaweergaven" value={views.length} hint={`${visits} bezoeken`} />
+        <Stat label="“Bestel nu”-kliks" value={clicks.length} hint={`${clickingVisits} bezoeken met een klik`} />
         <Stat
           label="Klik-naar-bestel conversie"
           value={pct(clicks.length, views.length)}
-          hint={`uniek: ${pct(uniqueClickers, uniqueVisitors)}`}
+          hint={`per bezoek: ${pct(clickingVisits, visits)}`}
           accent
         />
         <Stat label="Wachtlijst-inschrijvingen" value={signups.length} hint={`${uniqueEmails} unieke e-mails · ${pct(signups.length, clicks.length)} van kliks`} />
       </div>
 
-      <div className="mt-6 grid gap-3 md:grid-cols-3">
+      <div className="mt-6 grid gap-3 md:grid-cols-2">
         {[
           { title: "Kliks per knop", data: clicksBySource },
-          { title: "Inschrijvingen per pakket", data: signupsByBundle },
           { title: "Inschrijvingen per bakfiets", data: signupsByBrand },
         ].map(({ title, data }) => (
           <div key={title} className="rounded-2xl border border-line bg-card p-5">
@@ -112,13 +109,12 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
                 <th className="px-5 py-3">Datum</th>
                 <th className="px-5 py-3">E-mail</th>
                 <th className="px-5 py-3">Bakfiets</th>
-                <th className="px-5 py-3">Pakket</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-5 py-6 text-center text-moss/50">
+                  <td colSpan={3} className="px-5 py-6 text-center text-moss/50">
                     Nog geen inschrijvingen
                   </td>
                 </tr>
@@ -130,7 +126,6 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
                   </td>
                   <td className="px-5 py-3 font-medium text-moss">{r.email}</td>
                   <td className="px-5 py-3 text-moss/75">{r.bike_brand || "—"}</td>
-                  <td className="px-5 py-3 text-moss/75">{r.bundle ? BUNDLES[r.bundle as BundleId]?.name : "—"}</td>
                 </tr>
               ))}
             </tbody>
