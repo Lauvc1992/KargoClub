@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PRODUCT } from "@/lib/catalog";
-import { useOrder } from "./OrderContext";
+import { Total, useOrder } from "./OrderContext";
 
 /** Sticky bottom bar on mobile, shown once the hero CTA has scrolled out of view. */
 export function MobileCta() {
@@ -29,7 +28,7 @@ export function MobileCta() {
         className="flex w-full items-center justify-between rounded-2xl bg-ochre px-5 py-3.5 font-bold text-ink shadow-lg shadow-ochre/30 active:bg-ochre-hover"
       >
         <span>Nu bestellen</span>
-        <span>{PRODUCT.price}</span>
+        <span><Total /></span>
       </button>
     </div>
   );

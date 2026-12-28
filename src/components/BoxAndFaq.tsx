@@ -1,15 +1,15 @@
 import { CheckCircle2, ChevronDown, Package } from "lucide-react";
+import { formatPrice, ORGANIZER } from "@/lib/catalog";
 import { OrderButton } from "./OrderContext";
 
 const BOX = [
-  "1,5m COB Neon Flex strip (knipbaar om de 5 cm, waterdicht)",
+  "1,5m COB Neon Flex strip in warm wit of gekleurd (knipbaar om de 5 cm, waterdicht)",
   "Ronde mat-zwarte klik-accu met ingebouwde controller",
   "USB-C laadkabel",
   "Velcro-pad voor de klik-accu",
   "3M VHB-tape voor hout & kunststof",
   "Universele montageclips met klittenband-straps voor EPP-schuim",
   "2 waterdichte siliconen eindkapjes",
-  "Afneembare Bakfiets-Organizer met 3M VHB Velcro-wandplaat",
 ];
 
 const FAQ = [
@@ -47,6 +47,9 @@ export function BoxAndFaq() {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 rounded-2xl bg-blush/30 p-3 text-sm font-semibold text-sand">
+              Extra: {ORGANIZER.name} met 3M VHB Velcro-wandplaat voor + {formatPrice(ORGANIZER.cents)}
+            </p>
             <OrderButton
               source="box_section"
               className="mt-7 w-full rounded-2xl bg-ochre px-6 py-4 text-base font-bold text-ink transition hover:bg-ochre-hover"

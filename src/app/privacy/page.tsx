@@ -54,11 +54,11 @@ export default function Privacy() {
       <Section title="Welke gegevens verwerken we, en waarom?">
         <p>
           <strong>Als je je inschrijft op de wachtlijst:</strong> je e-mailadres en, als je dat invult, het merk van je
-          bakfiets. We gebruiken die om je te laten weten wanneer je kunt bestellen en om je je vroegboekkorting te
+          bakfiets, samen met de set die je koos. We gebruiken die om je te laten weten wanneer je kunt bestellen en om je je vroegboekkorting te
           bezorgen. Dat doen we op basis van je toestemming.
         </p>
         <p>
-          <strong>Als je de site bezoekt:</strong> dat de pagina is geopend, op welke bestelknop je klikt, het tijdstip,
+          <strong>Als je de site bezoekt:</strong> dat de pagina is geopend, op welke bestelknop je klikt, welke set je koos, het tijdstip,
           de pagina waar je vandaan komt, de link waarmee je binnenkwam, je browsertype en een willekeurig nummer dat
           alleen voor dat ene bezoek geldt. Zo meten we of er genoeg interesse is om KargoClub te produceren. Dat doen we
           op basis van ons gerechtvaardigd belang. Schrijf je je in, dan is dat bezoek aan je inschrijving gekoppeld.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseSelection, selectionName } from "@/lib/catalog";
 import { loadEvents, storageMode } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,11 @@ function Stat({ label, value, hint, accent }: { label: string; value: string | n
       {hint && <p className="mt-1 text-xs text-moss/50">{hint}</p>}
     </div>
   );
+}
+
+function choice(bundle?: string | null) {
+  const selection = parseSelection(bundle);
+  return selection && selectionName(selection);
 }
 
 export default async function AdminStats({ searchParams }: { searchParams: Promise<{ key?: string }> }) {
@@ -46,6 +52,8 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
   };
 
   const clicksBySource = countBy(clicks, (e) => e.source);
+  const clicksByChoice = countBy(clicks, (e) => choice(e.bundle));
+  const signupsByChoice = countBy(signups, (e) => choice(e.bundle));
   const signupsByBrand = countBy(signups, (e) => e.bike_brand);
   const rows = [...signups].sort((a, b) => b.created_at.localeCompare(a.created_at));
 
@@ -84,6 +92,8 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         {[
           { title: "Kliks per knop", data: clicksBySource },
+          { title: "Kliks per keuze", data: clicksByChoice },
+          { title: "Inschrijvingen per keuze", data: signupsByChoice },
           { title: "Inschrijvingen per bakfiets", data: signupsByBrand },
         ].map(({ title, data }) => (
           <div key={title} className="rounded-2xl border border-line bg-card p-5">
@@ -110,12 +120,13 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
                 <th className="px-5 py-3">Datum</th>
                 <th className="px-5 py-3">E-mail</th>
                 <th className="px-5 py-3">Bakfiets</th>
+                <th className="px-5 py-3">Keuze</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={3} className="px-5 py-6 text-center text-moss/50">
+                  <td colSpan={4} className="px-5 py-6 text-center text-moss/50">
                     Nog geen inschrijvingen
                   </td>
                 </tr>
@@ -127,6 +138,7 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
                   </td>
                   <td className="px-5 py-3 font-medium text-moss">{r.email}</td>
                   <td className="px-5 py-3 text-moss/75">{r.bike_brand || "—"}</td>
+                  <td className="px-5 py-3 text-moss/75">{choice(r.bundle) || "—"}</td>
                 </tr>
               ))}
             </tbody>

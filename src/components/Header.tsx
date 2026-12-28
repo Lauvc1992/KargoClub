@@ -1,6 +1,5 @@
-import { PRODUCT } from "@/lib/catalog";
 import { Wordmark } from "./Logo";
-import { OrderButton } from "./OrderContext";
+import { OrderButton, Total } from "./OrderContext";
 
 export function Header() {
   return (
@@ -17,7 +16,7 @@ export function Header() {
             source="navbar"
             className="min-h-11 rounded-full bg-ochre px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:bg-ochre-hover sm:px-5"
           >
-            Bestel nu — {PRODUCT.price}
+            Bestel nu — <Total />
           </OrderButton>
         </div>
       </header>

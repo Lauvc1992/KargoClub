@@ -4,6 +4,7 @@ import type { EventType } from "./catalog";
 
 export type TrackPayload = {
   email?: string;
+  bundle?: string;
   bikeBrand?: string;
   source?: string;
 };

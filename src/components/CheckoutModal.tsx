@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Gift, Loader2, Mail, X } from "lucide-react";
-import { DISCOUNT_CODE, PRODUCT } from "@/lib/catalog";
+import { DISCOUNT_CODE, selectionId, selectionName } from "@/lib/catalog";
 import { BrandSelect } from "./BrandSelect";
 import Link from "next/link";
 import { track } from "@/lib/track";
-import { useOrder } from "./OrderContext";
+import { Total, useOrder } from "./OrderContext";
 
 export function CheckoutModal({ onClose }: { onClose: () => void }) {
-  const { bikeBrand, setBikeBrand } = useOrder();
+  const { selection, bikeBrand, setBikeBrand } = useOrder();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -58,6 +58,7 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
     setStatus("sending");
     const saved = await track("waitlist_signup", {
       email: email.trim(),
+      bundle: selectionId(selection),
       bikeBrand: bikeBrand || undefined,
       source: "checkout_modal",
     });
@@ -120,9 +121,9 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
               is.
             </p>
 
-            <div className="mt-5 flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3 text-sm">
-              <span className="font-medium text-moss">{PRODUCT.name}</span>
-              <span className="whitespace-nowrap font-bold text-moss">{PRODUCT.price}</span>
+            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-sm">
+              <span className="font-medium text-moss">{selectionName(selection)}</span>
+              <span className="whitespace-nowrap font-bold text-moss"><Total /></span>
             </div>
 
             <form onSubmit={submit} className="mt-4 space-y-3" noValidate>

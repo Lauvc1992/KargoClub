@@ -34,13 +34,13 @@ Or import the GitHub repo at <https://vercel.com/new>: no settings needed, Next.
 
 ## Smoke test tracking
 
-`POST /api/waitlist` with JSON `{ event, email?, bikeBrand?, source? }` logs one of:
+`POST /api/waitlist` with JSON `{ event, email?, bundle?, bikeBrand?, source? }` logs one of:
 
 | Event | When |
 | --- | --- |
 | `page_view` | Every page load (nothing is stored on the visitor's device) |
 | `order_intent_click` | Any order button (navbar, hero, product offer, "wat zit er in de doos", mobile sticky bar), with `source` = which button |
-| `waitlist_signup` | Email submitted in the modal, with optional bike brand |
+| `waitlist_signup` | Email submitted in the modal, with the chosen set and optional bike brand |
 
 ### Where the data goes
 
@@ -66,13 +66,13 @@ The service role key is only used server-side (API route and dashboard); it is n
 
 ## Admin dashboard
 
-`/admin-stats?key=<ADMIN_STATS_KEY>` (any other key returns 404, and the page is `noindex`). It shows page views, "Bestel nu" clicks, click-to-order conversion, waitlist signups, breakdowns per button / bike brand, and the table of collected emails.
+`/admin-stats?key=<ADMIN_STATS_KEY>` (any other key returns 404, and the page is `noindex`). It shows page views, "Bestel nu" clicks, click-to-order conversion, waitlist signups, breakdowns per button / chosen set / bike brand, and the table of collected emails.
 
 There is no default key: until you set `ADMIN_STATS_KEY` (locally in `.env.local`, in production on Vercel) the dashboard always returns 404. Pick a long random value, e.g. `openssl rand -hex 24`, and never commit it.
 
 ## Product, price and privacy page
 
-There is one product. Its name, price and contents live in `PRODUCT` in `src/lib/catalog.ts`.
+Two light kits (`LIGHTS`: warm white or colour) and one paid extra (`ORGANIZER`). Names and prices live in `src/lib/catalog.ts`; every button shows the total of the current choice.
 
 The privacy page is `src/app/privacy/page.tsx`. Fill in the company details in `COMPANY` before going live.
 

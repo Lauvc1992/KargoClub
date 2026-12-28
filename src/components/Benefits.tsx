@@ -17,8 +17,8 @@ const BENEFITS = [
   {
     icon: Palette,
     color: "bg-blush/25 text-blush",
-    title: "Veilig Warm Wit voor jou, feest voor de kinderen",
-    text: "Egale COB Neon Flex zonder verblindende LED-puntjes. Schakel met één druk op de knop tussen veilig Warm Wit (2700K) en zachte RGB-kleuren.",
+    title: "Warm wit of een feest van kleur",
+    text: "Egale COB Neon Flex zonder verblindende LED-puntjes. Kies je set in rustig Warm Wit (2700K) of met zachte RGB-kleuren voor de kinderen.",
   },
 ];
 

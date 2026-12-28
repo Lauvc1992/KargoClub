@@ -1,6 +1,5 @@
 import { Check, Moon, Sparkles } from "lucide-react";
-import { PRODUCT } from "@/lib/catalog";
-import { OrderButton } from "./OrderContext";
+import { OrderButton, Total } from "./OrderContext";
 import { SmartImage } from "./SmartImage";
 
 const TRUST = ["Past op hout, EPP-schuim & kunststof", "Klik-accu oplaadbaar via USB-C", "30 dagen niet-goed-geld-terug"];
@@ -51,7 +50,7 @@ export function Hero() {
           source="hero"
           className="mt-7 flex w-full items-center justify-center rounded-2xl bg-ochre px-8 py-4 text-lg font-bold text-ink shadow-lg shadow-ochre/30 transition hover:-translate-y-0.5 hover:bg-ochre-hover sm:w-auto"
         >
-          Nu bestellen — {PRODUCT.price}
+          Nu bestellen — <Total />
         </OrderButton>
         <TrustList className="mt-5 hidden md:flex" />
       </div>
