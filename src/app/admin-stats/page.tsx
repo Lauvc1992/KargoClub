@@ -5,7 +5,8 @@ import { loadEvents, storageMode } from "@/lib/store";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "KargoClub — Smoke test stats", robots: { index: false, follow: false } };
 
-const ADMIN_KEY = process.env.ADMIN_STATS_KEY || "kargoclub2026";
+// No default on purpose: this repo is public, and the page lists email addresses.
+const ADMIN_KEY = process.env.ADMIN_STATS_KEY;
 
 function pct(n: number, d: number) {
   return d ? `${((n / d) * 100).toFixed(1).replace(".", ",")}%` : "—";
@@ -23,7 +24,7 @@ function Stat({ label, value, hint, accent }: { label: string; value: string | n
 
 export default async function AdminStats({ searchParams }: { searchParams: Promise<{ key?: string }> }) {
   const { key } = await searchParams;
-  if (key !== ADMIN_KEY) notFound();
+  if (!ADMIN_KEY || key !== ADMIN_KEY) notFound();
 
   const { events, source } = await loadEvents();
   const mode = storageMode();

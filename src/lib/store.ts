@@ -84,6 +84,7 @@ async function appendToSupabase(record: LeadEvent): Promise<boolean> {
       },
       body: JSON.stringify(record),
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) console.warn("[smoke-test] Supabase insert failed:", res.status, await res.text());
     return res.ok;

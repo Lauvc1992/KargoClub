@@ -49,6 +49,9 @@ export async function POST(request: Request) {
   };
 
   const stored = await saveEvent(record);
-  // The visitor's experience never depends on storage succeeding: a smoke test should not break the page.
+  // Never confirm a signup we did not save. Lost clicks and page views stay invisible to the visitor.
+  if (event === "waitlist_signup" && !stored.file && !stored.supabase) {
+    return NextResponse.json({ ok: false, error: "Je inschrijving kon niet worden bewaard." }, { status: 503 });
+  }
   return NextResponse.json({ ok: true, stored });
 }

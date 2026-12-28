@@ -56,12 +56,16 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
       return;
     }
     setStatus("sending");
-    await track("waitlist_signup", {
+    const saved = await track("waitlist_signup", {
       email: email.trim(),
       bikeBrand: bikeBrand || undefined,
       source: "checkout_modal",
     });
-    // Always show success: the lead is valuable to us, the visitor shouldn't see storage hiccups.
+    if (!saved) {
+      setError("Je inschrijving is niet gelukt. Probeer het opnieuw, of mail ons op hallo@kargoclub.be.");
+      setStatus("idle");
+      return;
+    }
     setStatus("done");
   }
 
