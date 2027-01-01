@@ -1,5 +1,5 @@
-import { BatteryCharging, Palette, ShieldCheck } from "lucide-react";
-import { SmartImage } from "./SmartImage";
+import { BatteryCharging, Sun, ShieldCheck } from "lucide-react";
+import { ImpressionTag, SmartImage } from "./SmartImage";
 
 const BENEFITS = [
   {
@@ -12,13 +12,13 @@ const BENEFITS = [
     icon: ShieldCheck,
     color: "bg-sage/20 text-sage",
     title: "Past in élke bak (ook zonder regenhuif)",
-    text: "Zowel in de winter onder de huif als tijdens zomeravonden. Geleverd met zowel krachtige 3M VHB-tape (voor hout/kunststof) als montageclips met klittenband-straps (voor ruw EPP-schuim zoals Urban Arrow en Lovens).",
+    text: "Zowel in de winter onder de huif als tijdens zomeravonden. Je krijgt zowel krachtige 3M VHB-tape (voor hout/kunststof) als montageclips met klittenband-straps (voor ruw EPP-schuim zoals Urban Arrow en Lovens).",
   },
   {
-    icon: Palette,
+    icon: Sun,
     color: "bg-blush/25 text-blush",
-    title: "Warm wit of een feest van kleur",
-    text: "Egale COB Neon Flex zonder verblindende LED-puntjes. Kies je set in rustig Warm Wit (2700K) of met zachte RGB-kleuren voor de kinderen.",
+    title: "Zacht warm licht, niet fel",
+    text: "Egale COB Neon Flex zonder verblindende LED-puntjes. Rustig Warm Wit (2700K) waarin jij je kinderen ziet en zij zich op hun gemak voelen.",
   },
 ];
 
@@ -33,10 +33,11 @@ export function Benefits() {
         <figure className="relative aspect-[4/5] overflow-hidden sm:max-md:aspect-[4/3] md:aspect-auto rounded-3xl shadow-lg shadow-moss/20">
           <SmartImage
             src="/images/test-led-2.jpg"
-            alt="Papa fietst bij schemer langs het kanaal, de kinderen zitten in het warme KargoClub-licht"
+            alt="Impressie: papa fietst bij schemer langs het kanaal, de kinderen zitten in het warme KargoClub-licht"
             sizes="(min-width: 1152px) 490px, (min-width: 768px) 43vw, 100vw"
             fallback={<div className="h-full w-full bg-moss" />}
           />
+          <ImpressionTag />
         </figure>
         <div className="grid gap-4">
         {BENEFITS.map(({ icon: Icon, color, title, text }, i) => (

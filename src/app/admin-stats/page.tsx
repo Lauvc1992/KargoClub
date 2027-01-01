@@ -79,9 +79,9 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Paginaweergaven" value={views.length} hint={`${visits} bezoeken`} />
-        <Stat label="“Bestel nu”-kliks" value={clicks.length} hint={`${clickingVisits} bezoeken met een klik`} />
+        <Stat label="“Reserveer”-kliks" value={clicks.length} hint={`${clickingVisits} bezoeken met een klik`} />
         <Stat
-          label="Klik-naar-bestel conversie"
+          label="Conversie naar reserveerklik"
           value={pct(clicks.length, views.length)}
           hint={`per bezoek: ${pct(clickingVisits, visits)}`}
           accent

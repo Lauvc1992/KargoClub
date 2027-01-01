@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/catalog";
 import { Wordmark } from "./Logo";
 
 export function Footer() {
@@ -10,14 +11,16 @@ export function Footer() {
           <p className="mt-3 text-sm font-semibold tracking-[0.25em] text-sand/80">RIDE • CARRY • ENJOY</p>
         </div>
         <div className="space-y-2 text-sm text-sand/75 md:max-w-sm md:text-right">
+          {CONTACT_EMAIL && (
+            <p>
+              Vragen? Mail ons op{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block py-2 font-semibold text-sand underline-offset-4 hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </p>
+          )}
           <p>
-            Vragen? Mail ons op{" "}
-            <a href="mailto:hallo@kargoclub.be" className="inline-block py-2 font-semibold text-sand underline-offset-4 hover:underline">
-              hallo@kargoclub.be
-            </a>
-          </p>
-          <p>
-            KargoClub is in voorbereiding: we peilen de interesse vóór onze eerste productiebatch. Je betaalt vandaag
+            KargoClub is in voorbereiding: we peilen de interesse voordat we gaan produceren. Alle beelden zijn impressies. Je betaalt vandaag
             niets. Je e-mailadres gebruiken we alleen om je te laten weten wanneer je kunt bestellen, en je kunt je
             altijd uitschrijven.
           </p>

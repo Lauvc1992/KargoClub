@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, BellRing } from "lucide-react";
 import { formatPrice, LIGHTS, ORGANIZER, type LightId } from "@/lib/catalog";
 import { BrandSelect } from "./BrandSelect";
 import { Gallery } from "./Gallery";
@@ -12,6 +12,20 @@ const INCLUDED = [
 ];
 
 const FOCUS = "has-focus-visible:ring-4 has-focus-visible:ring-ochre/40";
+
+function LightRadio({ id }: { id: LightId }) {
+  const { selection, setSelection } = useOrder();
+  return (
+    <input
+      type="radio"
+      name="light"
+      value={id}
+      checked={selection.light === id}
+      onChange={() => setSelection({ ...selection, light: id })}
+      className="mt-1 size-5 shrink-0 accent-caramel-dark outline-none"
+    />
+  );
+}
 
 export function ProductOffer() {
   const { selection, setSelection, bikeBrand, setBikeBrand, openOrder } = useOrder();
@@ -33,41 +47,39 @@ export function ProductOffer() {
             {bikeBrand && (
               <span className="mt-2 flex items-center gap-1.5 text-sm font-medium text-moss">
                 <Check className="size-4" strokeWidth={3} />
-                {bikeBrand === "Andere bakfiets" ? "Past op vrijwel elke bak, zonder boren." : `Past op je ${bikeBrand}, zonder boren.`}
+                {bikeBrand === "Andere bakfiets" ? "Ontworpen voor vrijwel elke bak, zonder boren." : `Ontworpen om ook op je ${bikeBrand} te passen, zonder boren.`}
               </span>
             )}
           </div>
 
           <fieldset className="mt-6">
-            <legend className="mb-2 text-sm font-semibold text-moss">Welk licht wil je?</legend>
-            <div className="grid gap-3 sm:max-md:grid-cols-2 lg:grid-cols-2">
-              {(Object.keys(LIGHTS) as LightId[]).map((id) => {
-                const light = LIGHTS[id];
-                const active = selection.light === id;
-                return (
-                  <label
-                    key={id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-card p-4 transition ${FOCUS} ${
-                      active ? "border-ochre shadow-lg shadow-ochre/15" : "border-line hover:border-sage/60"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="light"
-                      value={id}
-                      checked={active}
-                      onChange={() => setSelection({ ...selection, light: id })}
-                      className="mt-1 size-5 shrink-0 accent-caramel-dark outline-none"
-                    />
-                    <span>
-                      <span className="block font-bold text-moss">{light.short}</span>
-                      <span className="block text-sm leading-snug text-moss/80">{light.tagline}</span>
-                      <span className="mt-1 block text-lg font-extrabold text-moss">{formatPrice(light.cents)}</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
+            <legend className="mb-2 text-sm font-semibold text-moss">Jouw licht</legend>
+            <label
+              className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-card p-5 transition ${FOCUS} ${
+                selection.light === "warm-wit" ? "border-ochre shadow-lg shadow-ochre/15" : "border-line hover:border-sage/60"
+              }`}
+            >
+              <LightRadio id="warm-wit" />
+              <span className="flex-1">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="text-lg font-bold text-moss">{LIGHTS["warm-wit"].short}</span>
+                  <span className="whitespace-nowrap text-xl font-extrabold text-moss">{formatPrice(LIGHTS["warm-wit"].cents)}</span>
+                </span>
+                <span className="block text-sm leading-snug text-moss/80">{LIGHTS["warm-wit"].tagline}</span>
+              </span>
+            </label>
+            {/* Second choice, not part of the launch: deliberately smaller. */}
+            <label
+              className={`mt-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-5 py-2 text-sm text-moss/85 transition ${FOCUS} ${
+                selection.light === "kleur" ? "bg-card" : "hover:bg-card/60"
+              }`}
+            >
+              <LightRadio id="kleur" />
+              <span>
+                <span className="font-semibold text-moss">Liever gekleurd licht?</span> {LIGHTS.kleur.tagline},{" "}
+                {formatPrice(LIGHTS.kleur.cents)}
+              </span>
+            </label>
           </fieldset>
 
           <ul className="mt-4 space-y-1.5 text-sm leading-snug text-moss/85">
@@ -104,11 +116,11 @@ export function ProductOffer() {
             onClick={() => openOrder("product_offer")}
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-ochre px-4 py-4 text-base font-bold min-[360px]:text-lg text-ink shadow-lg shadow-ochre/30 transition hover:bg-ochre-hover"
           >
-            <ShoppingBag className="size-5" />
-            In winkelmandje — <Total />
+            <BellRing className="size-5" />
+            Reserveer nu — <Total />
           </button>
-          <p className="mt-3 text-center text-sm font-semibold text-moss">Eerste batch: 20% vroegboekkorting als je je nu inschrijft</p>
-          <p className="mt-1 text-center text-sm text-moss/85">Gratis verzending in BE &amp; NL • 30 dagen niet-goed-geld-terug</p>
+          <p className="mt-3 text-center text-sm font-semibold text-moss">20% vroegboekkorting als je nu reserveert. Je betaalt nog niets.</p>
+          <p className="mt-1 text-center text-sm text-moss/85">Straks met gratis verzending in BE &amp; NL • 30 dagen niet-goed-geld-terug</p>
         </div>
       </div>
     </section>

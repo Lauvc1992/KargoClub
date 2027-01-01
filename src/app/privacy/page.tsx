@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CONTACT_EMAIL } from "@/lib/catalog";
 import { Wordmark } from "@/components/Logo";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ const COMPANY = {
   name: "[naam of bedrijfsnaam]",
   address: "[adres]",
   number: "[ondernemingsnummer]",
-  email: "hallo@kargoclub.be",
+  email: CONTACT_EMAIL || "[e-mailadres]",
 };
 
 function Field({ children }: { children: string }) {
@@ -37,16 +38,14 @@ export default function Privacy() {
         <Wordmark className="h-12 w-auto" />
       </Link>
       <h1 className="mt-8 text-3xl font-extrabold text-moss sm:text-4xl">Privacyverklaring</h1>
-      <p className="mt-2 text-sm text-moss/75">Laatst bijgewerkt op 28 december 2026</p>
+      <p className="mt-2 text-sm text-moss/75">Laatst bijgewerkt op 1 januari 2027</p>
 
       <Section title="Wie zijn wij?">
         <p>
           KargoClub is een initiatief van <Field>{COMPANY.name}</Field>, <Field>{COMPANY.address}</Field>,
           ondernemingsnummer <Field>{COMPANY.number}</Field>. Wij zijn verantwoordelijk voor de verwerking van je
           gegevens. Vragen? Mail naar{" "}
-          <a href={`mailto:${COMPANY.email}`} className="font-semibold underline underline-offset-2">
-            {COMPANY.email}
-          </a>
+          <Field>{COMPANY.email}</Field>
           .
         </p>
       </Section>
@@ -58,7 +57,7 @@ export default function Privacy() {
           bezorgen. Dat doen we op basis van je toestemming.
         </p>
         <p>
-          <strong>Als je de site bezoekt:</strong> dat de pagina is geopend, op welke bestelknop je klikt, welke set je koos, het tijdstip,
+          <strong>Als je de site bezoekt:</strong> dat de pagina is geopend, op welke reserveerknop je klikt, welke set je koos, het tijdstip,
           de pagina waar je vandaan komt, de link waarmee je binnenkwam, je browsertype en een willekeurig nummer dat
           alleen voor dat ene bezoek geldt. Zo meten we of er genoeg interesse is om KargoClub te produceren. Dat doen we
           op basis van ons gerechtvaardigd belang. Schrijf je je in, dan is dat bezoek aan je inschrijving gekoppeld.
@@ -91,7 +90,7 @@ export default function Privacy() {
         <p>
           Je kunt je gegevens altijd inkijken, laten verbeteren, laten wissen, laten beperken of laten overdragen. Je kunt
           bezwaar maken tegen het meten van bezoeken en je toestemming op elk moment intrekken. Een mail naar{" "}
-          {COMPANY.email} volstaat, en we antwoorden binnen een maand.
+          <Field>{COMPANY.email}</Field> volstaat, en we antwoorden binnen een maand.
         </p>
         <p>
           Ben je niet tevreden over hoe we met je gegevens omgaan? Dan kun je een klacht indienen bij de{" "}

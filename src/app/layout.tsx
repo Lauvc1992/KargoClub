@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "KargoClub — Oplaadbare binnenverlichting voor élke bakfiets",
   description:
-    "Zie je kinderen én word gezien in het donker. Universele, oplaadbare LED-binnenverlichting voor Urban Arrow, Lovens, Babboe, Cube Cargo, Riese & Müller en meer. Binnen 5 minuten gemonteerd, zonder boren.",
+    "Zie je kinderen én word gezien in het donker. Universele, oplaadbare LED-binnenverlichting voor Urban Arrow, Lovens, Babboe, Cube Cargo, Riese & Müller en meer. Nog in ontwikkeling: reserveer nu met 20% vroegboekkorting.",
   openGraph: {
     title: "KargoClub — RIDE • CARRY • ENJOY",
     description: "Universele, oplaadbare binnenverlichting voor élke bakfiets.",

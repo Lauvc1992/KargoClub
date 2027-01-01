@@ -9,9 +9,13 @@ export const BIKE_BRANDS = [
   "Andere bakfiets",
 ] as const;
 
+/** Public contact address. Leave empty until the mailbox exists: the page then shows no address. */
+export const CONTACT_EMAIL: string = "";
+
 /**
  * Products and prices (in cents). Change them here and the whole page follows.
- * Visitors pick one light kit and can add the organizer to it.
+ * The warm white kit is the launch product; colour is a second choice that follows later.
+ * The organizer can be added to either.
  */
 export type LightId = "warm-wit" | "kleur";
 
@@ -26,7 +30,7 @@ export const LIGHTS: Record<LightId, { name: string; short: string; tagline: str
   kleur: {
     name: "Binnen-LED Kit Kleur",
     short: "Gekleurd",
-    tagline: "Rustige RGB-kleuren voor de kinderen",
+    tagline: "Volgt na de warm witte set",
     strip: "1,5m knipbare waterdichte COB Neon Flex strip met rustige RGB-kleuren",
     cents: 5995,
   },

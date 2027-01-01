@@ -5,7 +5,7 @@ export function Header() {
   return (
     <>
       <div className="bg-moss px-4 py-2 text-center text-xs font-medium leading-snug text-sand sm:text-sm">
-        Gratis verzending in BE &amp; NL<span className="hidden sm:inline"> • 100% universeel: past op élke bakfiets</span> • zonder boren
+        Nog in ontwikkeling • 20% vroegboekkorting<span className="hidden sm:inline"> • 100% universeel: voor élke bakfiets, zonder boren</span>
       </div>
       <header className="sticky top-0 z-50 border-b border-line/80 bg-sand/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
@@ -16,7 +16,7 @@ export function Header() {
             source="navbar"
             className="min-h-11 rounded-full bg-ochre px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:bg-ochre-hover sm:px-5"
           >
-            Bestel nu — <Total />
+            Reserveer — <Total />
           </OrderButton>
         </div>
       </header>

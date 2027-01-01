@@ -34,3 +34,10 @@ export function SmartImage({ src, alt, sizes, className = "", fallback, priority
     />
   );
 }
+
+/** Marks a picture as a design impression: the product does not exist yet, so none of these are product photos. */
+export function ImpressionTag() {
+  return (
+    <span className="absolute bottom-3 left-3 rounded-full bg-moss/90 px-3 py-1 text-xs font-semibold text-sand">Impressie</span>
+  );
+}

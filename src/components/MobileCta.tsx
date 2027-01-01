@@ -27,7 +27,7 @@ export function MobileCta() {
         onClick={() => openOrder("mobile_sticky")}
         className="flex w-full items-center justify-between rounded-2xl bg-ochre px-5 py-3.5 font-bold text-ink shadow-lg shadow-ochre/30 active:bg-ochre-hover"
       >
-        <span>Nu bestellen</span>
+        <span>Reserveer nu</span>
         <span><Total /></span>
       </button>
     </div>

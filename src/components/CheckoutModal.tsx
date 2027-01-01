@@ -63,7 +63,7 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
       source: "checkout_modal",
     });
     if (!saved) {
-      setError("Je inschrijving is niet gelukt. Probeer het opnieuw, of mail ons op hallo@kargoclub.be.");
+      setError("Je inschrijving is niet gelukt. Probeer het zo meteen opnieuw.");
       setStatus("idle");
       return;
     }
@@ -113,12 +113,11 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
               Je bent er vroeg bij! 🎉
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-moss/80">
-              Onze allereerste productiebatch van KargoClub wordt momenteel klaargemaakt. Omdat we nog geen voorraad
-              uitleveren, rekenen we vandaag nog niets af.
+              KargoClub is nog in ontwikkeling en nog niet te koop. Je betaalt vandaag dus niets en zit nergens aan vast.
+              {selection.light === "kleur" && " De gekleurde set volgt na de warm witte."}
             </p>
             <p className="mt-3 font-semibold leading-relaxed text-moss">
-              Laat je e-mailadres achter en ontvang direct bericht + 20% vroegboekkorting zodra de eerste levering binnen
-              is.
+              Laat je e-mailadres achter. Zodra je kunt bestellen, krijg je bericht en 20% vroegboekkorting.
             </p>
 
             <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-sm">
@@ -155,7 +154,7 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
                 Claim mijn 20% vroegboekkorting
               </button>
               <p className="text-center text-xs text-moss/85">
-                We mailen je alleen over de eerste levering en je korting. Uitschrijven kan altijd. Lees onze{" "}
+                We mailen je alleen over de start van de verkoop en je korting. Uitschrijven kan altijd. Lees onze{" "}
                 <Link href="/privacy" target="_blank" className="font-semibold underline underline-offset-2">
                   privacyverklaring
                 </Link>
@@ -169,10 +168,10 @@ export function CheckoutModal({ onClose }: { onClose: () => void }) {
               <Check className="size-7" strokeWidth={3} />
             </div>
             <h2 id="checkout-title" className="text-2xl font-extrabold text-moss sm:text-3xl">
-              Bedankt, je plek is gereserveerd!
+              Bedankt, je staat op de lijst!
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-moss/80">
-              We sturen je een bericht zodra de eerste levering binnen is. Je persoonlijke vroegboekkorting van 20% staat
+              We sturen je een bericht zodra je kunt bestellen. Je vroegboekkorting van 20% staat
               alvast klaar:
             </p>
             <button
