@@ -1,14 +1,14 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
-import type { BundleId, EventType } from "./catalog";
+import type { EventType } from "./catalog";
 
 export type LeadEvent = {
   id: string;
   event: EventType;
   created_at: string;
   email?: string | null;
-  bundle?: BundleId | null;
+  bundle?: string | null;
   bike_brand?: string | null;
   source?: string | null;
   visitor_id?: string | null;
@@ -84,6 +84,7 @@ async function appendToSupabase(record: LeadEvent): Promise<boolean> {
       },
       body: JSON.stringify(record),
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) console.warn("[smoke-test] Supabase insert failed:", res.status, await res.text());
     return res.ok;

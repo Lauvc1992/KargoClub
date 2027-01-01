@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { BIKE_BRANDS, BUNDLES, EVENT_TYPES, type BundleId, type EventType } from "@/lib/catalog";
+import { BIKE_BRANDS, EVENT_TYPES, parseSelection, selectionId, type EventType } from "@/lib/catalog";
 import { saveEvent, type LeadEvent } from "@/lib/store";
 
 export const runtime = "nodejs";
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Vul een geldig e-mailadres in." }, { status: 400 });
   }
 
-  const bundle = typeof body.bundle === "string" && body.bundle in BUNDLES ? (body.bundle as BundleId) : null;
+  const selection = parseSelection(body.bundle);
   const brandRaw = clean(body.bikeBrand, 60);
   const bikeBrand = brandRaw && (BIKE_BRANDS as readonly string[]).includes(brandRaw) ? brandRaw : brandRaw ? "Andere bakfiets" : null;
 
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     event,
     created_at: new Date().toISOString(),
     email: event === "waitlist_signup" ? email : null,
-    bundle,
+    bundle: selection && selectionId(selection),
     bike_brand: bikeBrand,
     source: clean(body.source, 60),
     visitor_id: clean(body.visitorId, 64),
@@ -50,6 +50,9 @@ export async function POST(request: Request) {
   };
 
   const stored = await saveEvent(record);
-  // The visitor's experience never depends on storage succeeding: a smoke test should not break the page.
+  // Never confirm a signup we did not save. Lost clicks and page views stay invisible to the visitor.
+  if (event === "waitlist_signup" && !stored.file && !stored.supabase) {
+    return NextResponse.json({ ok: false, error: "Je inschrijving kon niet worden bewaard." }, { status: 503 });
+  }
   return NextResponse.json({ ok: true, stored });
 }

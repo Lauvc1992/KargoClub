@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BUNDLES, type BundleId } from "@/lib/catalog";
+import { parseSelection, selectionName } from "@/lib/catalog";
 import { loadEvents, storageMode } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "KargoClub — Smoke test stats", robots: { index: false, follow: false } };
 
-const ADMIN_KEY = process.env.ADMIN_STATS_KEY || "kargoclub2026";
+// No default on purpose: this repo is public, and the page lists email addresses.
+const ADMIN_KEY = process.env.ADMIN_STATS_KEY;
 
 function pct(n: number, d: number) {
   return d ? `${((n / d) * 100).toFixed(1).replace(".", ",")}%` : "—";
@@ -22,9 +23,14 @@ function Stat({ label, value, hint, accent }: { label: string; value: string | n
   );
 }
 
+function choice(bundle?: string | null) {
+  const selection = parseSelection(bundle);
+  return selection && selectionName(selection);
+}
+
 export default async function AdminStats({ searchParams }: { searchParams: Promise<{ key?: string }> }) {
   const { key } = await searchParams;
-  if (key !== ADMIN_KEY) notFound();
+  if (!ADMIN_KEY || key !== ADMIN_KEY) notFound();
 
   const { events, source } = await loadEvents();
   const mode = storageMode();
@@ -32,8 +38,8 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
   const views = events.filter((e) => e.event === "page_view");
   const clicks = events.filter((e) => e.event === "order_intent_click");
   const signups = events.filter((e) => e.event === "waitlist_signup");
-  const uniqueVisitors = new Set(views.map((e) => e.visitor_id).filter(Boolean)).size;
-  const uniqueClickers = new Set(clicks.map((e) => e.visitor_id).filter(Boolean)).size;
+  const visits = new Set(views.map((e) => e.visitor_id).filter(Boolean)).size;
+  const clickingVisits = new Set(clicks.map((e) => e.visitor_id).filter(Boolean)).size;
   const uniqueEmails = new Set(signups.map((e) => e.email)).size;
 
   const countBy = <T extends string>(list: typeof events, pick: (e: (typeof events)[number]) => T | null | undefined) => {
@@ -46,7 +52,8 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
   };
 
   const clicksBySource = countBy(clicks, (e) => e.source);
-  const signupsByBundle = countBy(signups, (e) => (e.bundle ? BUNDLES[e.bundle as BundleId]?.name : null));
+  const clicksByChoice = countBy(clicks, (e) => choice(e.bundle));
+  const signupsByChoice = countBy(signups, (e) => choice(e.bundle));
   const signupsByBrand = countBy(signups, (e) => e.bike_brand);
   const rows = [...signups].sort((a, b) => b.created_at.localeCompare(a.created_at));
 
@@ -71,21 +78,22 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
       )}
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Paginaweergaven" value={views.length} hint={`${uniqueVisitors} unieke bezoekers`} />
-        <Stat label="“Bestel nu”-kliks" value={clicks.length} hint={`${uniqueClickers} unieke klikkers`} />
+        <Stat label="Paginaweergaven" value={views.length} hint={`${visits} bezoeken`} />
+        <Stat label="“Reserveer”-kliks" value={clicks.length} hint={`${clickingVisits} bezoeken met een klik`} />
         <Stat
-          label="Klik-naar-bestel conversie"
+          label="Conversie naar reserveerklik"
           value={pct(clicks.length, views.length)}
-          hint={`uniek: ${pct(uniqueClickers, uniqueVisitors)}`}
+          hint={`per bezoek: ${pct(clickingVisits, visits)}`}
           accent
         />
         <Stat label="Wachtlijst-inschrijvingen" value={signups.length} hint={`${uniqueEmails} unieke e-mails · ${pct(signups.length, clicks.length)} van kliks`} />
       </div>
 
-      <div className="mt-6 grid gap-3 md:grid-cols-3">
+      <div className="mt-6 grid gap-3 md:grid-cols-2">
         {[
           { title: "Kliks per knop", data: clicksBySource },
-          { title: "Inschrijvingen per pakket", data: signupsByBundle },
+          { title: "Kliks per keuze", data: clicksByChoice },
+          { title: "Inschrijvingen per keuze", data: signupsByChoice },
           { title: "Inschrijvingen per bakfiets", data: signupsByBrand },
         ].map(({ title, data }) => (
           <div key={title} className="rounded-2xl border border-line bg-card p-5">
@@ -112,7 +120,7 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
                 <th className="px-5 py-3">Datum</th>
                 <th className="px-5 py-3">E-mail</th>
                 <th className="px-5 py-3">Bakfiets</th>
-                <th className="px-5 py-3">Pakket</th>
+                <th className="px-5 py-3">Keuze</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -130,7 +138,7 @@ export default async function AdminStats({ searchParams }: { searchParams: Promi
                   </td>
                   <td className="px-5 py-3 font-medium text-moss">{r.email}</td>
                   <td className="px-5 py-3 text-moss/75">{r.bike_brand || "—"}</td>
-                  <td className="px-5 py-3 text-moss/75">{r.bundle ? BUNDLES[r.bundle as BundleId]?.name : "—"}</td>
+                  <td className="px-5 py-3 text-moss/75">{choice(r.bundle) || "—"}</td>
                 </tr>
               ))}
             </tbody>

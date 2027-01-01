@@ -1,25 +1,21 @@
 "use client";
 
-import type { BundleId, EventType } from "./catalog";
+import type { EventType } from "./catalog";
 
 export type TrackPayload = {
   email?: string;
-  bundle?: BundleId;
+  bundle?: string;
   bikeBrand?: string;
   source?: string;
 };
 
-function visitorId(): string {
-  try {
-    let id = localStorage.getItem("kc_vid");
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem("kc_vid", id);
-    }
-    return id;
-  } catch {
-    return "anonymous";
-  }
+/** Random id for this page visit only. Kept in memory, so nothing is stored on the visitor's device. */
+let visitId: string | undefined;
+
+function getVisitId(): string {
+  // randomUUID is missing on plain http (e.g. testing on a phone over the local network).
+  visitId ??= crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  return visitId;
 }
 
 export async function track(event: EventType, payload: TrackPayload = {}): Promise<boolean> {
@@ -31,7 +27,7 @@ export async function track(event: EventType, payload: TrackPayload = {}): Promi
       body: JSON.stringify({
         event,
         ...payload,
-        visitorId: visitorId(),
+        visitorId: getVisitId(),
         path: window.location.pathname + window.location.search,
         referrer: document.referrer || undefined,
       }),
